@@ -1,0 +1,19 @@
+{
+  "name": "3D 霓虹隧道 — Neon Tunnel 3D",
+  "short_name": "3D 隧道",
+  "description": "使用 WebGL 呼叫手機與電腦顯示卡（GPU）即時渲染的 3D 霓虹隧道閃避跑酷遊戲",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050412",
+  "theme_color": "#050412",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

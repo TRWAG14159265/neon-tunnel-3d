@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="3D 隧道" />
+  <meta name="theme-color" content="#050412" />
+  <title>3D 霓虹隧道 — Neon Tunnel 3D (WebGL GPU)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Full-Screen WebGL 3D Canvas -->
+    <canvas id="glCanvas"></canvas>
+
+    <!-- Floating Cyber HUD -->
+    <header class="hud-top">
+      <div class="hud-left">
+        <div class="score-line">
+          <span class="label">SCORE</span>
+          <strong id="scoreVal">0</strong>
+        </div>
+        <div class="sub-metrics">
+          <span id="speedBadge" class="speed-badge">MACH 1.0</span>
+          <span id="gpuBadge" class="gpu-badge">GPU WebGL • 60 FPS</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="best-pill">BEST <strong id="bestVal">0</strong></div>
+        <button id="btnMusic" class="icon-btn active" type="button" aria-label="背景音樂開關" title="背景音樂開關">🎵</button>
+        <button id="btnSound" class="icon-btn active" type="button" aria-label="音效開關" title="音效開關">🔊</button>
+      </div>
+    </header>
+
+    <!-- Floating Callouts -->
+    <div id="calloutLayer" class="callout-layer" aria-live="polite"></div>
+
+    <!-- Bottom Boost Bar + Controls Hint -->
+    <footer class="hud-bottom">
+      <button id="btnBoost" class="boost-btn" type="button" disabled>
+        <span class="boost-fill" id="boostFill"></span>
+        <span class="boost-label" id="boostLabel">⚡ 充能中 0%</span>
+      </button>
+      <div id="controlTip" class="control-tip">左右滑動 360° 繞壁閃避（鍵盤 ← → / 搖桿皆支援）</div>
+    </footer>
+
+    <!-- Start / Game Over Overlay -->
+    <div id="overlay" class="overlay visible">
+      <div class="overlay-card">
+        <div class="overlay-tag">WEBGL 3D • GPU ACCELERATED</div>
+        <h1 id="overlayTitle">NEON TUNNEL 3D</h1>
+        <p id="overlayDesc">全即時 GPU 著色器 3D 霓虹隧道！<br>手指左右滑動讓戰機沿 360° 隧道內壁高速閃避，<br>收集光晶集滿能量即可發動「⚡ 超光速護盾撞碎障礙」！</p>
+
+        <div id="resultBox" class="result-box hidden">
+          <div><span>飛行分數</span><strong id="resScore">0</strong></div>
+          <div><span>最高極速</span><strong id="resSpeed">MACH 1.0</strong></div>
+          <div><span>歷史最高</span><strong id="resBest">0</strong></div>
+        </div>
+
+        <button id="btnPlay" class="primary-btn" type="button">啟動引擎</button>
+        <div id="gpuDetail" class="gpu-detail">偵測顯示卡中…</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./audio.js"></script>
+  <script src="./game.js"></script>
+</body>
+</html>
